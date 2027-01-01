@@ -104,7 +104,7 @@ Out of scope until explicitly specified: anything not yet accepted in a PRD.
 - 本机控制面仅限属主访问，不开放 TCP 端口。宿主以属主权限发布 `runtime.json`，只含 `appName, mode, pid, host, startedAt, endpoint`，退出只删除自己的记录。Server 的 `/api/v1/*` 强制校验管理口令，缺少配置即使网页免登录也返回 HTTP 403 和 JSON 错误 `REMOTE_API_DISABLED`。远程非回环 HTTP 需要显式允许。口令仅接受环境变量或标准输入，不转发到子进程。
 - 代理启停独立于宿主。停机、轮换密钥和删除需确认，非交互须传 `-y` / `--yes`。修改密钥用唯一标签或 SHA-256 前缀，至少保留一把。来源与 Key 计划分开管理。重新授权保持原站点与身份。额度、实时模型和接入参数均由宿主提供。
 - 设置键为 `service.listen`、`service.port`、`service.proxy-url`、`service.routing-strategy`、`service.debug`、`app.language`、`app.livestream`、`app.usage-percent-mode`、`app.usage-reset-mode`。批量更新先整体校验，监听改变才需要重启。
-- 终端工具在本机运行，远程使用对外代理地址，本机使用实际监听地址。接入信息默认不显示明文密钥，环境变量导出不填假密钥。四种启动器透传尾部参数，注入实时模型目录，保留原生配置和 Pi 会话。工具启动后，CLI 原样返回工具的退出码，不追加诊断。工具因信号终止且无退出码时返回 130。终端共享一个可选默认模型，交互取消不修改选择。命令与验收见 [命令行](prd/cli.md)。
+- 终端工具在本机运行，远程使用对外代理地址，本机使用实际监听地址。接入信息默认不显示明文密钥，环境变量导出不填假密钥。四种启动器使用 `--token-stdin` 时只消费首行（含行尾），后续字节留给子进程。启动器透传尾部参数，注入实时模型目录，保留原生配置和 Pi 会话。工具启动后，CLI 原样返回工具的退出码，不追加诊断。工具因信号终止且无退出码时返回 130。终端共享一个可选默认模型，交互取消不修改选择。命令与验收见 [命令行](prd/cli.md)。
 
 ## System-wide constraints
 

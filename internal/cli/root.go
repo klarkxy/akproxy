@@ -172,8 +172,14 @@ func (c *commandLine) execute(args []string) error {
 		if c.tokenStdin && f.Changed("token-env") {
 			return usageError()
 		}
-		if c.json && slices.Contains(agents, cmd.Name()) {
-			return usageError()
+		if slices.Contains(agents, cmd.Name()) {
+			if c.json {
+				return usageError()
+			}
+			if c.tokenStdin {
+				// The child inherits os.Stdin, not the CLI's buffered reader.
+				c.in = bufio.NewReader(noReadAhead{os.Stdin})
+			}
 		}
 		return c.connect()
 	}
@@ -252,6 +258,12 @@ func (c *commandLine) completion(root *cobra.Command) *cobra.Command {
 		}
 		return usageError()
 	})
+}
+
+type noReadAhead struct{ io.Reader }
+
+func (r noReadAhead) Read(p []byte) (int, error) {
+	return r.Reader.Read(p[:min(len(p), 1)])
 }
 
 func (c *commandLine) readLine(ctx context.Context) (string, error) {
