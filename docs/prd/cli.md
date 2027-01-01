@@ -23,6 +23,10 @@
 7. `connect` 与 `env` 显示接入地址，只有 `--reveal` 输出密钥，未授权的环境导出省略密钥变量。`agent list` / `agents` 检测本机工具，`agent inspect NAME` 预览接入信息。
 8. `claude`、`codex`、`opencode`、`pi` 从所连宿主取得代理地址、选中密钥和全量模型。默认第一把，`--client-key` 可指定序号、标签或摘要。启动器后全部参数（含 `--help`）保持原样。保留显式模型、已保存有效模型、工具偏好依次选择的顺序。不得修改原生配置或把管理口令传给工具，Pi 继续继承会话、扩展与偏好。脚本可直接读取工具的退出码，工具退出时 CLI 不额外打印错误。找不到程序或启动失败时退出 1，并分别报告 `CLI_AGENT_MISSING` 或 `CLI_AGENT_FAILED`。细节见 [启动环境](../adr/cli-launch-env.md)。
 
+## 插件列表
+
+`akproxy plugin list`、`akproxy plugin` 和 `akproxy plugins` 通过 [GET /api/v1/plugins](../adr/cli-architecture.md) 查询所连宿主，代理停止时仍可用。终端区分停用、已加载和启用但未加载。`akproxy plugins --json` 按安装顺序返回数组，仅含 `package`、`version`、`enabled` 和 `loaded`。无安装返回 `[]`，插件服务不可用时退出 1 并向 stderr 报 `PLUGIN_ERROR`。
+
 ## 范围
 
-只有桌面与 Server 两种宿主。容器健康检查继续使用管理端的 `/health`。插件管理、导入和独立运行代理不在命令范围内。
+只有桌面与 Server 两种宿主。容器健康检查继续使用管理端的 `/health`。插件变更、导入和独立运行代理不在命令范围内。

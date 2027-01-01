@@ -90,7 +90,7 @@ func (c *commandLine) management(root *cobra.Command) {
 	log.Aliases = []string{"logs"}
 	log.Flags().IntVarP(&lines, "lines", "n", desktop.DefaultLogTailLines, "Number of lines")
 	log.Flags().BoolVar(&path, "path", false, "Print the host log path")
-	root.AddCommand(log, c.settings(), c.keys(), c.sources(), c.accounts(), c.login(false))
+	root.AddCommand(log, c.settings(), c.keys(), c.sources(), c.accounts(), c.login(false), c.pluginCommand())
 	root.AddCommand(command("usage [service]", "Query subscription usage", cobra.MaximumNArgs(1), func(a []string) error {
 		var data control.Usage
 		if err := c.client.Call(c.ctx, "usage", arg(a), &data); err != nil {
