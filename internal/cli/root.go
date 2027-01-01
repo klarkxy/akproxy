@@ -165,6 +165,10 @@ func (c *commandLine) execute(args []string) error {
 		if !slices.Contains([]string{"", "system", "zh-CN", "en"}, c.lang) {
 			return usageError()
 		}
+		// An empty shell expansion must not redirect a remote operation to local IPC.
+		if strings.TrimSpace(c.server) == "" && (f.Changed("server") || c.tokenStdin || f.Changed("token-env")) {
+			return usageError()
+		}
 		if c.tokenStdin && f.Changed("token-env") {
 			return usageError()
 		}

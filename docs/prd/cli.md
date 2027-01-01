@@ -8,7 +8,7 @@
 
 - 桌面包自动安装当前实例的独立命令，无需管理员权限。版本相同保留，开发版每次替换，失败时 toast 提示。Windows 支持占用时替换和失败回滚。
 - 默认发现当前用户、当前实例的宿主。可用 `--config-dir` 或 `AKPROXY_CONFIG_DIR` 指定根目录。未连接时只有帮助、版本和补全可用。命令不会创建宿主、初始化配置或直接管理本机文件中的服务数据。
-- `--server URL` 优先于 `AKPROXY_SERVER`。管理口令从 `AKPROXY_WEB_TOKEN`、`--token-env VAR` 或 `--token-stdin` 读取。管理与远程代理地址使用非回环 HTTP 时需显式指定 `--allow-insecure-http`。不要在参数或 URL 中传管理口令。
+- `--server URL` 优先于 `AKPROXY_SERVER`。显式传入空地址或只指定远程口令来源却没有远程地址时，拒绝执行，避免脚本误操作本机。管理口令从 `AKPROXY_WEB_TOKEN`、`--token-env VAR` 或 `--token-stdin` 读取。管理与远程代理地址使用非回环 HTTP 时需显式指定 `--allow-insecure-http`。不要在参数或 URL 中传管理口令。
 - 结果写 stdout，错误和授权提示写 stderr。`--json` 提供机器可读结果。错误按 `--lang`、`AKPROXY_LANG` 或系统语言呈现。人类可读输出过滤控制字符。确认操作在非交互模式必须传 `-y` 或 `--yes`。
 - `-v`、`--version` 仅输出版本和换行。`version [--json]` 包含构建信息。支持 `-h`、`--help` 和 `completion bash|zsh|fish|powershell`。
 
